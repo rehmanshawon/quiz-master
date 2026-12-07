@@ -17,6 +17,6 @@ MonoBehaviour:
   answers:
   - int num = 12;
   - int num = "12";
-  - int num = 12;
-  - int num = "12";
+  - string num = 12;
+  - int 12 = num;
   correctAnswerIndex: 0

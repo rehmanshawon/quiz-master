@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ead5f5fcd41844158a1f3c4931449b0f, type: 3}
   m_Name: Question 4
   m_EditorClassIdentifier: 
-  question: Is C an Objected-Oriented language?
+  question: Is C an Object-Oriented language?
   answers:
   - Yes
   - No

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ead5f5fcd41844158a1f3c4931449b0f, type: 3}
   m_Name: Question 3
   m_EditorClassIdentifier: 
-  question: What is keywords in C?
+  question: What are keywords in C?
   answers:
   - English Words
   - Proper Nouns

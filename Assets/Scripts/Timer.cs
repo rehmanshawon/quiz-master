@@ -14,8 +14,7 @@ public class Timer : MonoBehaviour
     
     void Update()
     {
-        UpadeteTimer();
-        
+        UpdateTimer();
     }
 
     public void CancelTimer()
@@ -23,7 +22,7 @@ public class Timer : MonoBehaviour
         timerValue = 0;
     }
 
-    void UpadeteTimer()
+    void UpdateTimer()
     {
         timerValue -= Time.deltaTime;
         if(isAnsweringQuestion)
@@ -51,9 +50,5 @@ public class Timer : MonoBehaviour
                 loadNextQuestion = true;
             }
         }
-
-        
-
-        Debug.Log(isAnsweringQuestion + ": " + timerValue + " = " + fillFraction);
     }
 }

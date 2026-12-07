@@ -10,7 +10,7 @@ public class EndScreen : MonoBehaviour
 
     void Awake()
     {
-        scoreKeeper = FindObjectOfType<ScoreKeeper>();
+        scoreKeeper = FindFirstObjectByType<ScoreKeeper>(FindObjectsInactive.Include);
     }
 
     public void ShowFinalScore()

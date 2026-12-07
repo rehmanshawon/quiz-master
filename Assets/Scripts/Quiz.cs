@@ -35,11 +35,14 @@ public class Quiz : MonoBehaviour
 
     void Awake()
     {
-        timer = FindObjectOfType<Timer>();
-        scoreKeeper = FindObjectOfType<ScoreKeeper>();
+        timer = FindFirstObjectByType<Timer>(FindObjectsInactive.Include);
+        scoreKeeper = FindFirstObjectByType<ScoreKeeper>(FindObjectsInactive.Include);
         progressBar.maxValue = questions.Count;
         progressBar.value = 0;
-
+        if (scoreText != null)
+        {
+            scoreText.text = "Score: 0%";
+        }
     }
 
     private void Update()
@@ -58,8 +61,13 @@ public class Quiz : MonoBehaviour
         }
         else if(!hasAnsweredEarly && !timer.isAnsweringQuestion)
         {
+            hasAnsweredEarly = true;
             DisplayAnswer(-1);
             SetButtonState(false);
+            if (scoreText != null)
+            {
+                scoreText.text = "Score: " + scoreKeeper.CalculateScore() + "%";
+            }
         }
     }
 
@@ -91,7 +99,7 @@ public class Quiz : MonoBehaviour
     void DisplayAnswer(int index)
     {
         Image buttonImage;
-        if (index == currentQuestion.GetCorrectAnswerIndex())
+        if (index >= 0 && index < answerButtons.Length && index == currentQuestion.GetCorrectAnswerIndex())
         {
             questionText.text = "Correct!";
             buttonImage = answerButtons[index].GetComponent<Image>();

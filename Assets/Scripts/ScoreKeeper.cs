@@ -29,6 +29,7 @@ public class ScoreKeeper : MonoBehaviour
 
     public int CalculateScore()
     {
+        if (questionsSeen == 0) return 0;
         return Mathf.RoundToInt(correctAnswers / (float)questionsSeen * 100);
     }
 

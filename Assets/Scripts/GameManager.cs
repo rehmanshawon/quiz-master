@@ -11,8 +11,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        quiz = FindObjectOfType<Quiz>();
-        endScreen = FindObjectOfType<EndScreen>();
+        quiz = FindFirstObjectByType<Quiz>(FindObjectsInactive.Include);
+        endScreen = FindFirstObjectByType<EndScreen>(FindObjectsInactive.Include);
     }
 
     void Start()
@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     
     void Update()
     {
-        if(quiz.isComplete)
+        if (quiz.isComplete && !endScreen.gameObject.activeSelf)
         {
             quiz.gameObject.SetActive(false);
             endScreen.gameObject.SetActive(true);
